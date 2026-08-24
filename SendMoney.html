@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Alka Wallet - Enviar Dinero</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@100;200;300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: oxanium;
+            background-color: #0a1f44;
+            background-image: 
+                linear-gradient(rgba(59, 130, 246, 0.12) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59, 130, 246, 0.12) 1px, transparent 1px);
+            background-size: 40px 40px;
+            min-height: 100vh;
+            position: relative;
+            color: #e2e8f0;
+        }
+
+        .bg-overlay {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: radial-gradient(circle at center, rgba(10, 31, 68, 0) 0%, #0a1f44 85%);
+            z-index: 0; pointer-events: none;
+        }
+
+
+        .main-header {
+            background: rgba(10, 31, 68, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+            padding: 16px 0;
+            position: relative; z-index: 10;
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header-content {
+            display: flex; align-items: center; justify-content: space-between;
+        }
+
+        .brand { display: flex; align-items: center; gap: 12px; }
+
+        .brand-icon {
+            width: 40px; height: 40px;
+            background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .brand-icon i { color: white; font-size: 18px; }
+
+        .brand-name {
+            font-size: 20px; font-weight: 700;
+            color: #ffffff; letter-spacing: -0.5px;
+        }
+
+        .btn-back {
+            background: transparent;
+            border: 1px solid rgba(59, 130, 246, 0.4);
+            color: #93c5fd; padding: 8px 16px;
+            font-size: 13px; font-weight: 500;
+            cursor: pointer; transition: all 0.3s ease;
+            display: flex; align-items: center; gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-back:hover {
+            background: rgba(59, 130, 246, 0.15);
+            border-color: #3b82f6; color: #ffffff;
+        }
+
+        .main-container {
+            position: relative; z-index: 1;
+            max-width: 700px; margin: 0 auto;
+            padding: 40px 20px;
+            animation: fadeIn 0.6s ease-out 0.2s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-header { margin-bottom: 32px; }
+
+        .page-subtitle {
+            font-size: 13px; color: #94a3b8;
+            text-transform: uppercase; letter-spacing: 1px;
+            margin-bottom: 8px;
+            display: flex; align-items: center; gap: 8px;
+        }
+
+        .page-title {
+            font-size: 32px; font-weight: 700;
+            color: #ffffff; letter-spacing: -0.5px;
+        }
+
+        .page-description {
+            font-size: 14px; color: #94a3b8; margin-top: 8px;
+        }
+
+
+        .balance-info-card {
+            background: rgba(10, 31, 68, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            padding: 20px 24px; margin-bottom: 24px;
+            display: flex; align-items: center; justify-content: space-between;
+            animation: slideUp 0.5s ease-out 0.3s both;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .balance-info-label {
+            font-size: 12px; color: #94a3b8;
+            text-transform: uppercase; letter-spacing: 1px;
+            display: flex; align-items: center; gap: 8px;
+        }
+
+        .balance-info-amount {
+            font-size: 24px; font-weight: 700;
+            color: #ffffff; font-variant-numeric: tabular-nums;
+        }
+
+
+        .form-card {
+            background: rgba(10, 31, 68, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            padding: 32px; margin-bottom: 24px;
+            animation: slideUp 0.5s ease-out 0.4s both;
+        }
+
+        .form-section-title {
+            font-size: 14px; font-weight: 600;
+            color: #ffffff; text-transform: uppercase;
+            letter-spacing: 1px; margin-bottom: 16px;
+            display: flex; align-items: center; gap: 10px;
+        }
+
+        .form-section-title i { color: #60a5fa; }
+
+
+        .amount-input-wrapper { position: relative; margin-bottom: 32px; }
+
+        .amount-input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.04);
+            border: 2px solid rgba(59, 130, 246, 0.2);
+            padding: 20px 24px 20px 50px;
+            font-size: 32px; font-weight: 700;
+            color: #ffffff; transition: all 0.3s ease;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .amount-input:focus {
+            outline: none; border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.08);
+            box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.15);
+        }
+
+        .amount-input::placeholder { color: #64748b; font-weight: 500; }
+
+        .amount-prefix {
+            position: absolute; left: 24px; top: 50%;
+            transform: translateY(-50%);
+            font-size: 28px; font-weight: 700;
+            color: #60a5fa; pointer-events: none;
+        }
+
+        .search-actions {
+            display: flex; gap: 10px; margin-bottom: 16px;
+            align-items: stretch;
+        }
+
+        .search-wrapper { position: relative; flex: 1; }
+
+        .search-input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.04);
+            border: 2px solid rgba(59, 130, 246, 0.2);
+            padding: 12px 16px 12px 44px;
+            font-size: 14px; color: #ffffff;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .search-input:focus {
+            outline: none; border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.08);
+        }
+
+        .search-input::placeholder { color: #64748b; }
+
+        .search-icon {
+            position: absolute; left: 16px; top: 50%;
+            transform: translateY(-50%);
+            color: #64748b; pointer-events: none;
+        }
+
+        .btn-add-contact {
+            background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+            border: none; color: white;
+            padding: 12px 18px;
+            font-size: 13px; font-weight: 600;
+            cursor: pointer; transition: all 0.3s ease;
+            text-transform: uppercase; letter-spacing: 0.5px;
+            display: flex; align-items: center; gap: 8px;
+            white-space: nowrap;
+        }
+
+        .btn-add-contact:hover {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(30, 64, 175, 0.4);
+        }
+
+        .btn-add-contact.active {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+        }
+
+        .btn-add-contact.active:hover {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        }
+
+        .add-contact-panel {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, margin 0.4s ease, padding 0.4s ease;
+            background: rgba(59, 130, 246, 0.05);
+            border: 2px dashed rgba(59, 130, 246, 0.3);
+            margin-bottom: 0;
+        }
+
+        .add-contact-panel.open {
+            max-height: 600px;
+            padding: 24px;
+            margin-bottom: 20px;
+            border-style: solid;
+            border-color: rgba(59, 130, 246, 0.4);
+        }
+
+        .panel-title {
+            font-size: 14px; font-weight: 600;
+            color: #ffffff; margin-bottom: 16px;
+            display: flex; align-items: center; gap: 10px;
+            text-transform: uppercase; letter-spacing: 0.5px;
+        }
+
+        .panel-title i { color: #60a5fa; }
+
+        .new-contact-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .new-contact-form .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .new-contact-field label {
+            display: block;
+            font-size: 11px; font-weight: 600;
+            color: #94a3b8; text-transform: uppercase;
+            letter-spacing: 0.5px; margin-bottom: 6px;
+        }
+
+        .new-contact-field input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.04);
+            border: 2px solid rgba(59, 130, 246, 0.2);
+            padding: 10px 14px;
+            font-size: 14px; color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .new-contact-field input:focus {
+            outline: none; border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.08);
+        }
+
+        .new-contact-field input::placeholder { color: #64748b; }
+
+        .new-contact-field input.error {
+            border-color: #ef4444;
+            background: rgba(239, 68, 68, 0.08);
+        }
+
+        .panel-actions {
+            grid-column: 1 / -1;
+            display: flex; gap: 10px;
+            margin-top: 8px;
+        }
+
+        .btn-save-contact {
+            flex: 1;
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+            border: none; color: white;
+            padding: 12px; font-size: 13px;
+            font-weight: 600; cursor: pointer;
+            text-transform: uppercase; letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            display: flex; align-items: center;
+            justify-content: center; gap: 8px;
+        }
+
+        .btn-save-contact:hover {
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(22, 163, 74, 0.4);
+        }
+
+        .btn-cancel-add {
+            background: transparent;
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            color: #94a3b8; padding: 12px 20px;
+            font-size: 13px; font-weight: 500;
+            cursor: pointer; transition: all 0.3s ease;
+            text-transform: uppercase; letter-spacing: 0.5px;
+        }
+
+        .btn-cancel-add:hover {
+            background: rgba(148, 163, 184, 0.1);
+            color: #ffffff;
+            border-color: rgba(148, 163, 184, 0.5);
+        }
+
+        .contacts-list {
+            display: flex; flex-direction: column;
+            gap: 10px; max-height: 320px;
+            overflow-y: auto; padding-right: 4px;
+        }
+
+        .contacts-list::-webkit-scrollbar { width: 6px; }
+        .contacts-list::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.05); }
+        .contacts-list::-webkit-scrollbar-thumb { background: rgba(59, 130, 246, 0.3); }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid rgba(59, 130, 246, 0.15);
+            padding: 16px; cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex; align-items: center; gap: 16px;
+            position: relative;
+            animation: contactSlideIn 0.3s ease-out;
+        }
+
+        @keyframes contactSlideIn {
+            from { opacity: 0; transform: translateX(-10px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .contact-card:hover {
+            background: rgba(59, 130, 246, 0.08);
+            border-color: rgba(59, 130, 246, 0.4);
+            transform: translateX(4px);
+        }
+
+        .contact-card.selected {
+            background: rgba(59, 130, 246, 0.15);
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.3);
+        }
+
+        .contact-card.new-added {
+            border-color: #22c55e;
+            background: rgba(34, 197, 94, 0.08);
+        }
+
+        .contact-avatar {
+            width: 48px; height: 48px;
+            background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0; color: white;
+            font-weight: 700; font-size: 16px;
+        }
+
+        .contact-info { flex: 1; min-width: 0; }
+
+        .contact-name {
+            font-size: 15px; font-weight: 600;
+            color: #ffffff; margin-bottom: 4px;
+            display: flex; align-items: center; gap: 8px;
+        }
+
+        .badge-new {
+            background: #22c55e; color: white;
+            font-size: 9px; font-weight: 700;
+            padding: 2px 6px; text-transform: uppercase;
+            letter-spacing: 0.5px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .contact-details {
+            font-size: 12px; color: #94a3b8;
+            display: flex; flex-wrap: wrap; gap: 8px;
+        }
+
+        .contact-detail {
+            display: flex; align-items: center; gap: 4px;
+        }
+
+        .contact-detail i { color: #60a5fa; font-size: 10px; }
+
+        .contact-check {
+            width: 24px; height: 24px;
+            border: 2px solid rgba(59, 130, 246, 0.3);
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0; transition: all 0.3s ease;
+        }
+
+        .contact-card.selected .contact-check {
+            background: #3b82f6; border-color: #3b82f6;
+        }
+
+        .contact-check i {
+            color: white; font-size: 12px;
+            opacity: 0; transition: opacity 0.3s ease;
+        }
+
+        .contact-card.selected .contact-check i { opacity: 1; }
+
+        .no-results {
+            text-align: center; padding: 24px;
+            color: #64748b; font-size: 14px;
+        }
+
+        .no-results i {
+            font-size: 24px; margin-bottom: 8px;
+            display: block; color: #475569;
+        }
+
+        .btn-send {
+            width: 100%; padding: 16px;
+            border: none;
+            background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+            color: white; font-size: 16px;
+            font-weight: 600; cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase; letter-spacing: 0.5px;
+            display: flex; align-items: center;
+            justify-content: center; gap: 10px;
+            animation: slideUp 0.5s ease-out 0.5s both;
+        }
+
+        .btn-send:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(30, 64, 175, 0.5);
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+        }
+
+        .btn-send:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .btn-send .spinner {
+            display: none; width: 18px; height: 18px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        .btn-send.loading .spinner { display: inline-block; }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+
+        .alert-message {
+            padding: 14px 18px;
+            margin-bottom: 20px;
+            font-size: 14px; font-weight: 500;
+            display: none;
+            animation: slideDown 0.3s ease-out;
+            border-left: 4px solid;
+        }
+
+        .alert-error {
+            background: rgba(239, 68, 68, 0.1);
+            color: #fca5a5; border-left-color: #ef4444;
+        }
+
+        .alert-success {
+            background: rgba(34, 197, 94, 0.1);
+            color: #86efac; border-left-color: #22c55e;
+        }
+
+        .main-footer {
+            text-align: center; padding: 24px 0;
+            color: #64748b; font-size: 12px;
+            border-top: 1px solid rgba(59, 130, 246, 0.1);
+            margin-top: 40px; position: relative; z-index: 1;
+        }
+
+        @media (max-width: 576px) {
+            .page-title { font-size: 24px; }
+            .form-card { padding: 24px 20px; }
+            .amount-input {
+                font-size: 24px;
+                padding: 16px 20px 16px 40px;
+            }
+            .amount-prefix { font-size: 22px; left: 16px; }
+            .contact-card { padding: 12px; gap: 12px; }
+            .contact-avatar { width: 40px; height: 40px; font-size: 14px; }
+            .contact-details { flex-direction: column; gap: 2px; }
+            
+            .search-actions { flex-direction: column; }
+            .new-contact-form { grid-template-columns: 1fr; }
+            .btn-add-contact { justify-content: center; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-overlay"></div>
+
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="brand">
+                    <div class="brand-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <span class="brand-name">Alka Wallet</span>
+                </div>
+                <a href="menu.html" class="btn-back">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Volver</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+
+    <div class="main-container">
+        
+        <div class="page-header">
+            <p class="page-subtitle">
+                <i class="fas fa-paper-plane"></i>
+                Transferencias
+            </p>
+            <h1 class="page-title">Enviar Dinero</h1>
+            <p class="page-description">Transfiere fondos a tus contactos de forma rápida y segura</p>
+        </div>
+
+
+        <div class="balance-info-card">
+            <div class="balance-info-label">
+                <i class="fas fa-piggy-bank"></i>
+                Saldo disponible
+            </div>
+            <div class="balance-info-amount" id="saldoDisponible">$60,000.00</div>
+        </div>
+
+
+        <div id="mensaje" class="alert-message"></div>
+
+
+        <div class="form-card">
+            
+            <div class="form-section-title">
+                <i class="fas fa-dollar-sign"></i>
+                Ingresa el monto a Transferir
+            </div>
+            <div class="amount-input-wrapper">
+                <span class="amount-prefix">$</span>
+                <input type="number" id="monto" class="amount-input" placeholder="0.00" min="1" step="0.01">
+            </div>
+
+            <div class="form-section-title">
+                <i class="fas fa-address-book"></i>
+                Selecciona un contacto
+            </div>
+
+            <div class="search-actions">
+                <div class="search-wrapper">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="buscador" class="search-input" placeholder="Buscar por nombre o alias...">
+                </div>
+                <button type="button" id="btnToggleAdd" class="btn-add-contact">
+                    <i class="fas fa-plus"></i>
+                    <span>Agregar</span>
+                </button>
+            </div>
+
+            <div id="addContactPanel" class="add-contact-panel">
+                <div class="panel-title">
+                    <i class="fas fa-user-plus"></i>
+                    Nuevo contacto
+                </div>
+                <div class="new-contact-form">
+                    <div class="new-contact-field full-width">
+                        <label for="nuevoNombre">Nombre completo</label>
+                        <input type="text" id="nuevoNombre" placeholder="Ej: María García">
+                    </div>
+                    <div class="new-contact-field">
+                        <label for="nuevoAlias">Alias</label>
+                        <input type="text" id="nuevoAlias" placeholder="Ej: maria.garcia">
+                    </div>
+                    <div class="new-contact-field">
+                        <label for="nuevoCbu">CBU</label>
+                        <input type="text" id="nuevoCbu" placeholder="Ej: 1122334455">
+                    </div>
+                    <div class="new-contact-field full-width">
+                        <label for="nuevoBanco">Banco</label>
+                        <input type="text" id="nuevoBanco" placeholder="Ej: Banco Nacional">
+                    </div>
+                    <div class="panel-actions">
+                        <button type="button" id="btnSaveContact" class="btn-save-contact">
+                            <i class="fas fa-check"></i>
+                            <span>Guardar contacto</span>
+                        </button>
+                        <button type="button" id="btnCancelAdd" class="btn-cancel-add">
+                            Cancelar
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div id="listaContactos" class="contacts-list"></div>
+        </div>
+
+
+        <button type="button" id="btnEnviar" class="btn-send" disabled>
+            <span class="spinner"></span>
+            <i class="fas fa-paper-plane"></i>
+            <span class="btn-text">Enviar dinero</span>
+        </button>
+
+    </div>
+
+
+    <footer class="main-footer">
+        <div class="container">
+            &copy; 2026 Manuel Muñoz · Todos los derechos reservados
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+
+    <script>
+
+        function obtenerContactosPorDefecto() {
+            return [
+                { id: 1, nombre: "John Doe", cbu: "123456789", alias: "john.doe", banco: "ABC Bank" },
+                { id: 2, nombre: "Jane Smith", cbu: "987654321", alias: "jane.smith", banco: "XYZ Bank" }
+            ];
+        }
+
+        function obtenerContactos() {
+            const datos = localStorage.getItem("contactos");
+            if (datos) {
+                const guardados = JSON.parse(datos);
+                if (guardados.length > 0) return guardados;
+            }
+            return obtenerContactosPorDefecto();
+        }
+
+        function guardarContactos(contactos) {
+            localStorage.setItem("contactos", JSON.stringify(contactos));
+        }
+
+        function filtrarContactos(contactos, termino) {
+            if (!termino) return contactos;
+            const t = termino.toLowerCase();
+            return contactos.filter(c => 
+                c.nombre.toLowerCase().includes(t) || 
+                c.alias.toLowerCase().includes(t)
+            );
+        }
+
+        function obtenerIniciales(nombre) {
+            return nombre.split(" ")
+                .map(p => p.charAt(0))
+                .slice(0, 2)
+                .join("")
+                .toUpperCase();
+        }
+
+        function validarNuevoContacto(nombre, alias, cbu, banco, contactosExistentes) {
+            if (!nombre || nombre.trim().length < 3) {
+                return { valido: false, mensaje: "El nombre debe tener al menos 3 caracteres." };
+            }
+            if (!alias || alias.trim().length < 3) {
+                return { valido: false, mensaje: "El alias debe tener al menos 3 caracteres." };
+            }
+            if (!/^[a-zA-Z0-9._-]+$/.test(alias)) {
+                return { valido: false, mensaje: "El alias solo puede contener letras, números, puntos, guiones y guiones bajos." };
+            }
+            if (!cbu || cbu.trim().length < 5) {
+                return { valido: false, mensaje: "El CBU debe tener al menos 5 caracteres." };
+            }
+            if (!banco || banco.trim().length < 2) {
+                return { valido: false, mensaje: "Ingresa el nombre del banco." };
+            }
+            // Verificar alias único
+            const aliasExiste = contactosExistentes.some(
+                c => c.alias.toLowerCase() === alias.trim().toLowerCase()
+            );
+            if (aliasExiste) {
+                return { valido: false, mensaje: "Ya existe un contacto con ese alias." };
+            }
+            return { valido: true, mensaje: "Contacto válido." };
+        }
+
+        function crearNuevoContacto(nombre, alias, cbu, banco, contactosExistentes) {
+            const nuevoId = contactosExistentes.length > 0 
+                ? Math.max(...contactosExistentes.map(c => c.id)) + 1 
+                : 1;
+            return {
+                id: nuevoId,
+                nombre: nombre.trim(),
+                alias: alias.trim().toLowerCase(),
+                cbu: cbu.trim(),
+                banco: banco.trim(),
+                nuevo: true 
+            };
+        }
+
+        function obtenerSaldoActual() {
+            const saldoGuardado = localStorage.getItem("saldo");
+            return saldoGuardado !== null ? Number(saldoGuardado) : 60000;
+        }
+
+        function calcularNuevoSaldo(saldoActual, monto) {
+            return saldoActual - monto;
+        }
+
+        function validarEnvio(saldo, monto, contacto) {
+            if (!monto || monto <= 0 || isNaN(monto)) {
+                return { exito: false, mensaje: "Ingresa un monto válido mayor a 0." };
+            }
+            if (monto > saldo) {
+                return { exito: false, mensaje: "Saldo insuficiente para realizar esta transferencia." };
+            }
+            if (!contacto) {
+                return { exito: false, mensaje: "Selecciona un contacto para enviar el dinero." };
+            }
+            return { exito: true, mensaje: "Transferencia realizada con éxito." };
+        }
+
+        function crearMovimientoEnvio(monto, contacto) {
+            return {
+                id: Date.now(),
+                tipo: "envio",
+                descripcion: "Envío a " + contacto.nombre,
+                monto: monto,
+                fecha: new Date().toLocaleString("es-CL"),
+                contacto: { nombre: contacto.nombre, alias: contacto.alias }
+            };
+        }
+
+        function registrarMovimiento(movimiento) {
+            const datos = localStorage.getItem("movimientos");
+            const movimientos = datos ? JSON.parse(datos) : [];
+            movimientos.push(movimiento);
+            localStorage.setItem("movimientos", JSON.stringify(movimientos));
+        }
+
+        function formatearMoneda(valor) {
+            return "$" + Number(valor).toLocaleString("es-CL", {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            });
+        }
+
+        function generarHTMLContacto(contacto) {
+            const iniciales = obtenerIniciales(contacto.nombre);
+            const badgeNuevo = contacto.nuevo ? '<span class="badge-new">Nuevo</span>' : '';
+            return `
+                <div class="contact-card ${contacto.nuevo ? 'new-added' : ''}" data-id="${contacto.id}">
+                    <div class="contact-avatar">${iniciales}</div>
+                    <div class="contact-info">
+                        <div class="contact-name">
+                            ${contacto.nombre}
+                            ${badgeNuevo}
+                        </div>
+                        <div class="contact-details">
+                            <span class="contact-detail">
+                                <i class="fas fa-at"></i>${contacto.alias}
+                            </span>
+                            <span class="contact-detail">
+                                <i class="fas fa-university"></i>${contacto.banco}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="contact-check">
+                        <i class="fas fa-check"></i>
+                    </div>
+                </div>
+            `;
+        }
+
+        $(document).ready(function() {
+            
+            let contactoSeleccionado = null;
+            let contactos = obtenerContactos();
+            const saldoActual = obtenerSaldoActual();
+
+            $('#saldoDisponible').text(formatearMoneda(saldoActual));
+
+            function renderizarContactos(lista) {
+                const $contenedor = $('#listaContactos');
+                $contenedor.empty();
+
+                if (lista.length === 0) {
+                    $contenedor.html(`
+                        <div class="no-results">
+                            <i class="fas fa-search"></i>
+                            No se encontraron contactos
+                        </div>
+                    `);
+                    return;
+                }
+
+                lista.forEach(c => {
+                    $contenedor.append(generarHTMLContacto(c));
+                });
+
+                if (contactoSeleccionado) {
+                    $(`.contact-card[data-id="${contactoSeleccionado.id}"]`).addClass('selected');
+                }
+            }
+
+            renderizarContactos(contactos);
+
+            $('#buscador').on('input', function() {
+                const termino = $(this).val();
+                const filtrados = filtrarContactos(contactos, termino);
+                renderizarContactos(filtrados);
+            });
+
+            $('#listaContactos').on('click', '.contact-card', function() {
+                const id = Number($(this).data('id'));
+                contactoSeleccionado = contactos.find(c => c.id === id);
+                
+                $('.contact-card').removeClass('selected');
+                $(this).addClass('selected');
+                
+                actualizarEstadoBoton();
+            });
+
+            $('#btnToggleAdd').on('click', function() {
+                const $panel = $('#addContactPanel');
+                const $btn = $(this);
+                
+                if ($panel.hasClass('open')) {
+                    $panel.removeClass('open');
+                    $btn.removeClass('active');
+                    $btn.find('i').removeClass('fa-times').addClass('fa-plus');
+                    $btn.find('span').text('Agregar');
+                    limpiarFormularioNuevo();
+                } else {
+                    $panel.addClass('open');
+                    $btn.addClass('active');
+                    $btn.find('i').removeClass('fa-plus').addClass('fa-times');
+                    $btn.find('span').text('Cerrar');
+                    setTimeout(() => $('#nuevoNombre').focus(), 300);
+                }
+            });
+
+
+            $('#btnCancelAdd').on('click', function() {
+                $('#btnToggleAdd').click();
+            });
+
+            $('#btnSaveContact').on('click', function() {
+                const nombre = $('#nuevoNombre').val();
+                const alias = $('#nuevoAlias').val();
+                const cbu = $('#nuevoCbu').val();
+                const banco = $('#nuevoBanco').val();
+
+                // Validar (lógica pura)
+                const validacion = validarNuevoContacto(nombre, alias, cbu, banco, contactos);
+
+                if (!validacion.valido) {
+                    mostrarMensaje(validacion.mensaje, 'error');
+                    // Marcar campos inválidos visualmente
+                    marcarCamposInvalidos(nombre, alias, cbu, banco);
+                    return;
+                }
+
+                const nuevoContacto = crearNuevoContacto(nombre, alias, cbu, banco, contactos);
+                
+                contactos.push(nuevoContacto);
+                guardarContactos(contactos);
+                renderizarContactos(contactos);
+                limpiarFormularioNuevo();
+                $('#btnToggleAdd').click();
+
+                mostrarMensaje(`Contacto "${nuevoContacto.nombre}" agregado correctamente.`, 'success');
+
+                setTimeout(() => {
+                    $(`.contact-card[data-id="${nuevoContacto.id}"]`).click();
+                }, 300);
+            });
+
+            function limpiarFormularioNuevo() {
+                $('#nuevoNombre, #nuevoAlias, #nuevoCbu, #nuevoBanco').val('').removeClass('error');
+            }
+
+            function marcarCamposInvalidos(nombre, alias, cbu, banco) {
+                $('#nuevoNombre').toggleClass('error', !nombre || nombre.trim().length < 3);
+                $('#nuevoAlias').toggleClass('error', !alias || alias.trim().length < 3);
+                $('#nuevoCbu').toggleClass('error', !cbu || cbu.trim().length < 5);
+                $('#nuevoBanco').toggleClass('error', !banco || banco.trim().length < 2);
+            }
+
+            $('.new-contact-field input').on('input', function() {
+                $(this).removeClass('error');
+            });
+
+
+            function actualizarEstadoBoton() {
+                const monto = Number($('#monto').val());
+                if (monto > 0 && contactoSeleccionado) {
+                    $('#btnEnviar').prop('disabled', false);
+                } else {
+                    $('#btnEnviar').prop('disabled', true);
+                }
+            }
+
+            $('#monto').on('input', actualizarEstadoBoton);
+
+            $('#btnEnviar').on('click', function() {
+                const $btn = $(this);
+                const monto = Number($('#monto').val());
+                const resultado = validarEnvio(saldoActual, monto, contactoSeleccionado);
+
+                mostrarMensaje(resultado.mensaje, resultado.exito ? 'success' : 'error');
+
+                if (!resultado.exito) return;
+
+                $btn.addClass('loading').prop('disabled', true);
+                $btn.find('.btn-text').text('Procesando...');
+
+                setTimeout(function() {
+                    const nuevoSaldo = calcularNuevoSaldo(saldoActual, monto);
+                    localStorage.setItem("saldo", nuevoSaldo);
+
+                    const movimiento = crearMovimientoEnvio(monto, contactoSeleccionado);
+                    registrarMovimiento(movimiento);
+
+                    setTimeout(function() {
+                        window.location.href = "menu.html";
+                    }, 1000);
+                }, 1200);
+            });
+
+            function mostrarMensaje(texto, tipo) {
+                const $mensaje = $('#mensaje');
+                $mensaje
+                    .removeClass('alert-error alert-success')
+                    .addClass(tipo === 'error' ? 'alert-error' : 'alert-success')
+                    .text(texto)
+                    .fadeIn(300);
+
+                setTimeout(function() {
+                    $mensaje.fadeOut(300);
+                }, 4000);
+            }
+
+        });
+    </script>
+
+</body>
+
+</html>

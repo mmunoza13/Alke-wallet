@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Alka Wallet - Menú Principal</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@100;200;300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+<style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: oxanium;
+            background-color: #0a1f44;
+            background-image: 
+                linear-gradient(rgba(59, 130, 246, 0.12) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59, 130, 246, 0.12) 1px, transparent 1px);
+            background-size: 40px 40px;
+            min-height: 100vh;
+            position: relative;
+            color: #e2e8f0;
+        }
+
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(10, 31, 68, 0) 0%, #0a1f44 85%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .main-header {
+            background: rgba(10, 31, 68, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+            padding: 16px 0;
+            position: relative;
+            z-index: 10;
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0;
+        }
+
+        .brand-icon i {
+            color: white;
+            font-size: 18px;
+        }
+
+        .brand-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+        }
+
+        .btn-logout {
+            background: transparent;
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            color: #fca5a5;
+            padding: 8px 16px;
+            border-radius: 0;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-logout:hover {
+            background: rgba(239, 68, 68, 0.15);
+            border-color: #ef4444;
+            color: #fecaca;
+        }
+
+        .main-container {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            animation: fadeIn 0.6s ease-out 0.2s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .welcome-text {
+            font-size: 14px;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .welcome-Titulo {
+            font-size: 32px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 32px;
+            letter-spacing: -0.5px;
+        }
+
+        .balance-card {
+            background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+            border-radius: 0;
+            padding: 32px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .balance-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .balance-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .balance-card::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .balance-label {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.7);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .balance-amount {
+            font-size: 48px;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -1px;
+            position: relative;
+            z-index: 1;
+            margin-bottom: 16px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .balance-info {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .balance-info i {
+            color: #60a5fa;
+        }
+
+                .nav-bar {
+            background: rgba(10, 31, 68, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 0;
+            padding: 0;
+            margin-bottom: 32px;
+            display: flex;
+            overflow: hidden;
+            animation: slideUp 0.5s ease-out 0.4s both;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .nav-item {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 20px 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border-right: 1px solid rgba(59, 130, 246, 0.15);
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+
+        .nav-item:last-child {
+            border-right: none;
+        }
+
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #3b82f6 0%, #1e40af 100%);
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-item:hover {
+            background: rgba(59, 130, 246, 0.1);
+            color: #ffffff;
+        }
+
+        .nav-item:hover::before {
+            transform: scaleX(1);
+        }
+
+        .nav-item.active {
+            background: rgba(59, 130, 246, 0.15);
+            color: #ffffff;
+        }
+
+        .nav-item.active::before {
+            transform: scaleX(1);
+        }
+
+        .nav-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+            border-radius: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .nav-item:hover .nav-icon {
+            transform: scale(1.08);
+            box-shadow: 0 4px 15px rgba(30, 64, 175, 0.5);
+        }
+
+        .nav-icon i {
+            color: white;
+            font-size: 16px;
+        }
+
+        .nav-text {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .nav-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: inherit;
+            line-height: 1.2;
+        }
+
+        .nav-subtitle {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 2px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-item:hover .nav-subtitle {
+            color: #94a3b8;
+        }
+
+        .redirect-Mensaje {
+            text-align: center;
+            padding: 16px;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 0;
+            color: #93c5fd;
+            font-weight: 500;
+            display: none;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .redirect-Mensaje i {
+            margin-right: 8px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .main-footer {
+            text-align: center;
+            padding: 24px 0;
+            color: #64748b;
+            font-size: 12px;
+            border-top: 1px solid rgba(59, 130, 246, 0.1);
+            margin-top: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+
+        @media (max-width: 576px) {
+            .welcome-Titulo {
+                font-size: 24px;
+            }
+            .balance-amount {
+                font-size: 36px;
+            }
+            .balance-card {
+                padding: 24px;
+            }
+            .actions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+</style>
+</head>
+
+<body>
+
+    <div class="bg-overlay"></div>
+
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="brand">
+                    <div class="brand-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <span class="brand-name">Alka Wallet</span>
+                </div>
+                <button type="button" class="btn-logout" id="btnLogout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Cerrar sesión</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        
+        <p class="welcome-text">Bienvenido de nuevo</p>
+        <h1 class="welcome-Titulo">Tu panel financiero</h1>
+
+        <div class="balance-card">
+            <div class="balance-label">
+                <i class="fas fa-piggy-bank"></i>
+                Dinero disponible
+            </div>
+            <div class="balance-amount" id="saldo">$60,000.00</div>
+            <div class="balance-info">
+                <i class="fas fa-shield-alt"></i>
+                Cuenta protegida y asegurada
+            </div>
+        </div>
+
+<nav class="nav-bar">
+            
+            <div class="nav-item" data-action="depositar">
+                <div class="nav-icon">
+                    <i class="fas fa-arrow-down"></i>
+                </div>
+                <div class="nav-text">
+                    <span class="nav-title">Depositar</span>
+                    <span class="nav-subtitle">Agregar fondos</span>
+                </div>
+            </div>
+
+            <div class="nav-item" data-action="enviar">
+                <div class="nav-icon">
+                    <i class="fas fa-paper-plane"></i>
+                </div>
+                <div class="nav-text">
+                    <span class="nav-title">Enviar</span>
+                    <span class="nav-subtitle">Transferir dinero</span>
+                </div>
+            </div>
+
+            <div class="nav-item" data-action="movimientos">
+                <div class="nav-icon">
+                    <i class="fas fa-history"></i>
+                </div>
+                <div class="nav-text">
+                    <span class="nav-title">Movimientos</span>
+                    <span class="nav-subtitle">Ver historial</span>
+                </div>
+            </div>
+
+        </nav>
+
+        </div>
+
+        <div id="mensaje" class="redirect-Mensaje"></div>
+
+    </div>
+
+    <footer class="main-footer">
+        <div class="container">
+            &copy; 2026 Manuel Muñoz · Todos los derechos reservados
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+
+    <script>
+        function obtenerRuta(accion) {
+            const rutas = {
+                "depositar": { url: "Deposit.html", nombre: "depositar" },
+                "enviar": { url: "SendMoney.html", nombre: "enviar dinero" },
+                "movimientos": { url: "Transactions.html", nombre: "últimos movimientos" }
+            };
+
+            return rutas[accion] || { url: "#", nombre: "desconocido" };
+        }
+
+        function formatearSaldo(valor) {
+            return "$" + Number(valor).toLocaleString("es-CL", {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            });
+        }
+
+        function obtenerSaldoActual() {
+            const saldoGuardado = localStorage.getItem("saldo");
+            return saldoGuardado !== null ? Number(saldoGuardado) : 60000;
+        }
+
+        $(document).ready(function () {
+
+            const saldoActual = obtenerSaldoActual();
+            $('#saldo').text(formatearSaldo(saldoActual));
+
+
+
+            $('.nav-item').on('click', function () {
+                const $item = $(this);
+                const accion = $item.data('action');
+                const datos = obtenerRuta(accion);
+                const $mensaje = $('#mensaje');
+
+
+                $('.nav-item').removeClass('active');
+                $item.addClass('active');
+
+
+                $mensaje
+                    .html('<i class="fas fa-spinner"></i>Redirigiendo a ' + datos.nombre + '...')
+                    .fadeIn(300);
+
+
+                $('.action-card').css('pointer-events', 'none').css('opacity', '0.6');
+
+
+                setTimeout(function () {
+                    window.location.href = datos.url;
+                }, 1500);
+            });
+
+
+            $('.action-card').css('cursor', 'pointer');
+
+
+            $('#btnLogout').on('click', function () {
+                localStorage.removeItem("saldo");
+                localStorage.removeItem("movimientos");
+
+
+                window.location.href = "login.html";
+            });
+
+            $('.action-card').each(function (index) {
+                $(this).css({
+                    'opacity': 0,
+                    'transform': 'translateY(20px)'
+                }).delay(300 + (index * 100)).animate({
+                    opacity: 1
+                }, 400);
+            });
+
+        });
+    </script>
+
+</body>
+</html>

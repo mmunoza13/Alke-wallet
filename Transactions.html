@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Alka Wallet - Últimos Movimientos</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@100;200;300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: oxanium;
+            background-color: #0a1f44;
+            background-image: 
+                linear-gradient(rgba(59, 130, 246, 0.12) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59, 130, 246, 0.12) 1px, transparent 1px);
+            background-size: 40px 40px;
+            min-height: 100vh;
+            position: relative;
+            color: #e2e8f0;
+        }
+
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(10, 31, 68, 0) 0%, #0a1f44 85%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Header */
+        .main-header {
+            background: rgba(10, 31, 68, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+            padding: 16px 0;
+            position: relative;
+            z-index: 10;
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand-icon i {
+            color: white;
+            font-size: 18px;
+        }
+
+        .brand-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+        }
+
+        .btn-back {
+            background: transparent;
+            border: 1px solid rgba(59, 130, 246, 0.4);
+            color: #93c5fd;
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-back:hover {
+            background: rgba(59, 130, 246, 0.15);
+            border-color: #3b82f6;
+            color: #ffffff;
+        }
+
+        /* Contenedor principal */
+        .main-container {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            animation: fadeIn 0.6s ease-out 0.2s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-header {
+            margin-bottom: 32px;
+        }
+
+        .page-subtitle {
+            font-size: 13px;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .page-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+        }
+
+        .page-description {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-top: 8px;
+        }
+
+        /* Resumen de movimientos */
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+            animation: slideUp 0.5s ease-out 0.3s both;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .summary-card {
+            background: rgba(10, 31, 68, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .summary-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .summary-icon.ingresos {
+            background: rgba(34, 197, 94, 0.15);
+            color: #22c55e;
+        }
+
+        .summary-icon.egresos {
+            background: rgba(239, 68, 68, 0.15);
+            color: #ef4444;
+        }
+
+        .summary-icon.total {
+            background: rgba(59, 130, 246, 0.15);
+            color: #3b82f6;
+        }
+
+        .summary-icon i {
+            font-size: 20px;
+        }
+
+        .summary-info {
+            flex: 1;
+        }
+
+        .summary-label {
+            font-size: 11px;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .summary-amount {
+            font-size: 20px;
+            font-weight: 700;
+            color: #ffffff;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .summary-amount.positivo {
+            color: #22c55e;
+        }
+
+        .summary-amount.negativo {
+            color: #ef4444;
+        }
+
+        /* Lista de movimientos */
+        .transactions-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            animation: slideUp 0.5s ease-out 0.4s both;
+        }
+
+        .transaction-card {
+            background: rgba(10, 31, 68, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: transactionSlideIn 0.4s ease-out;
+        }
+
+        @keyframes transactionSlideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .transaction-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 4px;
+            height: 100%;
+            background: #3b82f6;
+        }
+
+        .transaction-card.deposito::before {
+            background: #22c55e;
+        }
+
+        .transaction-card.envio::before {
+            background: #f97316;
+        }
+
+        .transaction-card.compra::before {
+            background: #3b82f6;
+        }
+
+        .transaction-card:hover {
+            background: rgba(59, 130, 246, 0.08);
+            border-color: rgba(59, 130, 246, 0.4);
+            transform: translateX(4px);
+        }
+
+        .transaction-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .transaction-icon.deposito {
+            background: rgba(34, 197, 94, 0.15);
+            color: #22c55e;
+        }
+
+        .transaction-icon.envio {
+            background: rgba(249, 115, 22, 0.15);
+            color: #f97316;
+        }
+
+        .transaction-icon.compra {
+            background: rgba(59, 130, 246, 0.15);
+            color: #3b82f6;
+        }
+
+        .transaction-icon i {
+            font-size: 20px;
+        }
+
+        .transaction-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .transaction-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .transaction-details {
+            font-size: 12px;
+            color: #94a3b8;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .transaction-detail {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .transaction-detail i {
+            color: #60a5fa;
+            font-size: 10px;
+        }
+
+        .transaction-amount {
+            font-size: 18px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            flex-shrink: 0;
+        }
+
+        .transaction-amount.positivo {
+            color: #22c55e;
+        }
+
+        .transaction-amount.negativo {
+            color: #ef4444;
+        }
+
+        .no-transactions {
+            text-align: center;
+            padding: 60px 20px;
+            color: #64748b;
+        }
+
+        .no-transactions i {
+            font-size: 48px;
+            margin-bottom: 16px;
+            color: #475569;
+        }
+
+        .no-transactions p {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .no-transactions small {
+            font-size: 13px;
+            color: #475569;
+        }
+
+        /* Footer */
+        .main-footer {
+            text-align: center;
+            padding: 24px 0;
+            color: #64748b;
+            font-size: 12px;
+            border-top: 1px solid rgba(59, 130, 246, 0.1);
+            margin-top: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 576px) {
+            .page-title {
+                font-size: 24px;
+            }
+            .summary-cards {
+                grid-template-columns: 1fr;
+            }
+            .transaction-card {
+                padding: 16px;
+                gap: 12px;
+            }
+            .transaction-icon {
+                width: 40px;
+                height: 40px;
+            }
+            .transaction-icon i {
+                font-size: 16px;
+            }
+            .transaction-amount {
+                font-size: 16px;
+            }
+            .transaction-details {
+                flex-direction: column;
+                gap: 4px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-overlay"></div>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="brand">
+                    <div class="brand-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <span class="brand-name">Alka Wallet</span>
+                </div>
+                <a href="menu.html" class="btn-back">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Volver</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <div class="main-container">
+        
+        <div class="page-header">
+            <p class="page-subtitle">
+                <i class="fas fa-history"></i>
+                Historial de transacciones
+            </p>
+            <h1 class="page-title">Últimos Movimientos</h1>
+            <p class="page-description">Revisa el detalle de todas tus operaciones recientes</p>
+        </div>
+
+        <!-- Resumen de movimientos -->
+        <div class="summary-cards" id="summaryCards">
+            <!-- Se renderizará con JavaScript -->
+        </div>
+
+        <!-- Lista de movimientos -->
+        <div id="listaMovimientos" class="transactions-list">
+            <!-- Los movimientos se renderizarán aquí -->
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            &copy; 2026 Manuel Muñoz · Todos los derechos reservados
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+
+        <script>
+        function obtenerMovimientosPorDefecto() {
+            return [
+                { id: 1, tipo: "compra", descripcion: "Compra en línea", monto: 50.00, fecha: "2026-08-20 10:15" },
+                { id: 2, tipo: "deposito", descripcion: "Depósito", monto: 100.00, fecha: "2026-08-21 14:30" },
+                { id: 3, tipo: "deposito", descripcion: "Transferencia recibida", monto: 75.00, fecha: "2026-08-21 16:45" },
+                { id: 4, tipo: "compra", descripcion: "Compra en línea", monto: 5550.00, fecha: "2026-08-22 09:00" },
+                { id: 5, tipo: "deposito", descripcion: "Depósito misma cuenta", monto: 10500.00, fecha: "2026-08-23 11:20" },
+                { id: 6, tipo: "deposito", descripcion: "Transferencia recibida", monto: 7575.00, fecha: "2026-08-24 08:50" }
+            ];
+        }
+
+        function obtenerMovimientos() {
+            const datos = localStorage.getItem("movimientos");
+            if (datos) {
+                const guardados = JSON.parse(datos);
+                if (guardados.length > 0) {
+                    return guardados;
+                }
+            }
+            return obtenerMovimientosPorDefecto();
+        }
+
+        function obtenerUltimosMovimientos(movimientos, cantidad) {
+            return movimientos
+                .slice()
+                .sort((a, b) => b.id - a.id)
+                .slice(0, cantidad);
+        }
+
+        function calcularResumen(movimientos) {
+            let ingresos = 0;
+            let egresos = 0;
+
+            movimientos.forEach(mov => {
+                if (mov.tipo === "deposito") {
+                    ingresos += mov.monto;
+                } else if (mov.tipo === "envio" || mov.tipo === "compra") {
+                    egresos += mov.monto;
+                }
+            });
+
+            return {
+                ingresos: ingresos,
+                egresos: egresos,
+                total: ingresos - egresos,
+                cantidad: movimientos.length
+            };
+        }
+
+
+        function generarDescripcion(mov) {
+            if (mov.descripcion) {
+                return mov.descripcion;
+            }
+            
+            if (mov.tipo === "deposito") {
+                return "Depósito";
+            } else if (mov.tipo === "envio") {
+                if (mov.contacto) {
+                    return "Envío a " + mov.contacto.nombre;
+                }
+                return "Envío de dinero";
+            } else if (mov.tipo === "compra") {
+                return "Compra en línea";
+            }
+            
+            return "Movimiento";
+        }
+
+        function obtenerIcono(tipo) {
+            const iconos = {
+                "deposito": "fa-arrow-down",
+                "envio": "fa-paper-plane",
+                "compra": "fa-shopping-cart"
+            };
+            return iconos[tipo] || "fa-circle";
+        }
+
+
+        function generarHTMLMovimiento(mov) {
+            const descripcion = generarDescripcion(mov);
+            const esIngreso = mov.tipo === "deposito";
+            const signo = esIngreso ? "+" : "-";
+            const claseMonto = esIngreso ? "positivo" : "negativo";
+            const icono = obtenerIcono(mov.tipo);
+
+            let detallesHTML = `<span class="transaction-detail"><i class="fas fa-clock"></i>${mov.fecha}</span>`;
+            
+            if (mov.contacto) {
+                detallesHTML += `<span class="transaction-detail"><i class="fas fa-user"></i>${mov.contacto.alias}</span>`;
+            }
+
+            return `
+                <div class="transaction-card ${mov.tipo}">
+                    <div class="transaction-icon ${mov.tipo}">
+                        <i class="fas ${icono}"></i>
+                    </div>
+                    <div class="transaction-info">
+                        <div class="transaction-title">${descripcion}</div>
+                        <div class="transaction-details">
+                            ${detallesHTML}
+                        </div>
+                    </div>
+                    <div class="transaction-amount ${claseMonto}">
+                        ${signo}${formatearMoneda(mov.monto)}
+                    </div>
+                </div>
+            `;
+        }
+
+        function generarHTMLResumen(resumen) {
+            return `
+                <div class="summary-card">
+                    <div class="summary-icon ingresos">
+                        <i class="fas fa-arrow-down"></i>
+                    </div>
+                    <div class="summary-info">
+                        <div class="summary-label">Ingresos</div>
+                        <div class="summary-amount positivo">${formatearMoneda(resumen.ingresos)}</div>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon egresos">
+                        <i class="fas fa-arrow-up"></i>
+                    </div>
+                    <div class="summary-info">
+                        <div class="summary-label">Egresos</div>
+                        <div class="summary-amount negativo">${formatearMoneda(resumen.egresos)}</div>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon total">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="summary-info">
+                        <div class="summary-label">Balance (${resumen.cantidad} mov.)</div>
+                        <div class="summary-amount ${resumen.total >= 0 ? 'positivo' : 'negativo'}">
+                            ${formatearMoneda(resumen.total)}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function formatearMoneda(valor) {
+            return "$" + Number(valor).toLocaleString("es-CL", {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            });
+        }
+
+        $(document).ready(function() {
+            const movimientos = obtenerMovimientos();
+            const ultimos = obtenerUltimosMovimientos(movimientos, 20);
+            const resumen = calcularResumen(movimientos);
+
+            $('#summaryCards').html(generarHTMLResumen(resumen));
+
+            const $contenedor = $('#listaMovimientos');
+            
+            if (ultimos.length === 0) {
+                $contenedor.html(`
+                    <div class="no-transactions">
+                        <i class="fas fa-inbox"></i>
+                        <p>No hay movimientos registrados</p>
+                        <small>Realiza tu primer depósito o envío para ver el historial aquí</small>
+                    </div>
+                `);
+            } else {
+                ultimos.forEach((mov, index) => {
+                    const html = generarHTMLMovimiento(mov);
+                    const $element = $(html);
+                    $element.css('animation-delay', (0.4 + index * 0.05) + 's');
+                    $contenedor.append($element);
+                });
+            }
+
+        });
+    </script>
+
+</body>
+
+</html>

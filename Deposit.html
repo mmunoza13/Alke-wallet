@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Alka Wallet - Depositar</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@100;200;300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+<style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a1f44;
+            background-image: 
+                linear-gradient(rgba(59, 130, 246, 0.12) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59, 130, 246, 0.12) 1px, transparent 1px);
+            background-size: 40px 40px;
+            min-height: 100vh;
+            position: relative;
+            color: #e2e8f0;
+        }
+
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(10, 31, 68, 0) 0%, #0a1f44 85%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Header */
+        .main-header {
+            background: rgba(10, 31, 68, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+            padding: 16px 0;
+            position: relative;
+            z-index: 10;
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand-icon i {
+            color: white;
+            font-size: 18px;
+        }
+
+        .brand-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+        }
+
+        .btn-back {
+            background: transparent;
+            border: 1px solid rgba(59, 130, 246, 0.4);
+            color: #93c5fd;
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-back:hover {
+            background: rgba(59, 130, 246, 0.15);
+            border-color: #3b82f6;
+            color: #ffffff;
+        }
+
+        /* Contenedor principal */
+        .main-container {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            animation: fadeIn 0.6s ease-out 0.2s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-header {
+            margin-bottom: 32px;
+        }
+
+        .page-subtitle {
+            font-size: 13px;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .page-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+        }
+
+        .page-description {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-top: 8px;
+        }
+
+        /* Tarjeta de saldo actual */
+        .balance-info-card {
+            background: rgba(10, 31, 68, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            padding: 20px 24px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            animation: slideUp 0.5s ease-out 0.3s both;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .balance-info-label {
+            font-size: 12px;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .balance-info-amount {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Card principal del formulario */
+        .form-card {
+            background: rgba(10, 31, 68, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            padding: 32px;
+            margin-bottom: 24px;
+            animation: slideUp 0.5s ease-out 0.4s both;
+        }
+
+        .form-section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-section-title i {
+            color: #60a5fa;
+        }
+
+        /* Input de monto */
+        .amount-input-wrapper {
+            position: relative;
+            margin-bottom: 24px;
+        }
+
+        .amount-input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.04);
+            border: 2px solid rgba(59, 130, 246, 0.2);
+            padding: 20px 24px 20px 50px;
+            font-size: 32px;
+            font-weight: 700;
+            color: #ffffff;
+            transition: all 0.3s ease;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .amount-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.08);
+            box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.15);
+        }
+
+        .amount-input::placeholder {
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .amount-prefix {
+            position: absolute;
+            left: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 28px;
+            font-weight: 700;
+            color: #60a5fa;
+            pointer-events: none;
+        }
+
+        /* Montos rápidos */
+        .quick-amounts {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .quick-amount-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            color: #cbd5e1;
+            padding: 12px 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .quick-amount-btn:hover {
+            background: rgba(59, 130, 246, 0.15);
+            border-color: #3b82f6;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .quick-amount-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Preview del nuevo saldo */
+        .balance-preview {
+            background: rgba(34, 197, 94, 0.08);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            padding: 16px 20px;
+            margin-bottom: 24px;
+            display: none;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .balance-preview.visible {
+            display: block;
+        }
+
+        .preview-label {
+            font-size: 11px;
+            color: #86efac;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .preview-amount {
+            font-size: 22px;
+            font-weight: 700;
+            color: #22c55e;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .preview-breakdown {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 6px;
+        }
+
+        .preview-breakdown .plus {
+            color: #22c55e;
+            font-weight: 600;
+        }
+
+        /* Botón de depósito */
+        .btn-deposit {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            animation: slideUp 0.5s ease-out 0.5s both;
+        }
+
+        .btn-deposit:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(30, 64, 175, 0.5);
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+        }
+
+        .btn-deposit:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-deposit .spinner {
+            display: none;
+            width: 18px;
+            height: 18px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        .btn-deposit.loading .spinner {
+            display: inline-block;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Mensajes */
+        .alert-message {
+            padding: 14px 18px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            display: none;
+            animation: slideDown 0.3s ease-out;
+            border-left: 4px solid;
+        }
+
+        .alert-error {
+            background: rgba(239, 68, 68, 0.1);
+            color: #fca5a5;
+            border-left-color: #ef4444;
+        }
+
+        .alert-success {
+            background: rgba(34, 197, 94, 0.1);
+            color: #86efac;
+            border-left-color: #22c55e;
+        }
+
+        /* Footer */
+        .main-footer {
+            text-align: center;
+            padding: 24px 0;
+            color: #64748b;
+            font-size: 12px;
+            border-top: 1px solid rgba(59, 130, 246, 0.1);
+            margin-top: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 576px) {
+            .page-title {
+                font-size: 24px;
+            }
+            .form-card {
+                padding: 24px 20px;
+            }
+            .amount-input {
+                font-size: 24px;
+                padding: 16px 20px 16px 40px;
+            }
+            .amount-prefix {
+                font-size: 22px;
+                left: 16px;
+            }
+            .quick-amounts {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .preview-amount {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-overlay"></div>
+
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="brand">
+                    <div class="brand-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <span class="brand-name">Alka Wallet</span>
+                </div>
+                <a href="menu.html" class="btn-back">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Volver</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        
+        <div class="page-header">
+            <p class="page-subtitle">
+                <i class="fas fa-arrow-down"></i>
+                Operaciones Financieras
+            </p>
+            <h1 class="page-title">Depositar Fondos</h1>
+            <p class="page-description">Agrega fondos a tu cuenta de forma rápida y segura</p>
+        </div>
+
+
+        <div class="balance-info-card">
+            <div class="balance-info-label">
+                <i class="fas fa-piggy-bank"></i>
+                Saldo actual
+            </div>
+            <div class="balance-info-amount" id="saldoActual">$60,000.00</div>
+        </div>
+
+
+        <div id="mensaje" class="alert-message"></div>
+
+
+        <div class="form-card">
+            
+            <div class="form-section-title">
+                <i class="fas fa-dollar-sign"></i>
+                Ingresa el monto a depositar
+            </div>
+
+            <div class="amount-input-wrapper">
+                <span class="amount-prefix">$</span>
+                <input type="number" id="monto" class="amount-input" placeholder="0.00" min="1" step="0.01">
+            </div>
+
+            <div class="quick-amounts">
+                <button type="button" class="quick-amount-btn" data-amount="1000">+ $1.000</button>
+                <button type="button" class="quick-amount-btn" data-amount="5000">+ $5.000</button>
+                <button type="button" class="quick-amount-btn" data-amount="10000">+ $10.000</button>
+                <button type="button" class="quick-amount-btn" data-amount="50000">+ $50.000</button>
+            </div>
+
+            <div id="balancePreview" class="balance-preview">
+                <div class="preview-label">
+                    <i class="fas fa-arrow-up"></i>
+                    Nuevo saldo disponible
+                </div>
+                <div class="preview-amount" id="nuevoSaldoPreview">$0.00</div>
+                <div class="preview-breakdown" id="previewBreakdown"></div>
+            </div>
+
+        </div>
+
+        <button type="button" id="btnDepositar" class="btn-deposit" disabled>
+            <span class="spinner"></span>
+            <i class="fas fa-arrow-down"></i>
+            <span class="btn-text">Realizar depósito</span>
+        </button>
+
+    </div>
+
+    <footer class="main-footer">
+        <div class="container">
+            &copy; 2026 Manuel Muñoz · Todos los derechos reservados
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+
+<script>
+        function obtenerSaldoActual() {
+            const saldoGuardado = localStorage.getItem("saldo");
+            return saldoGuardado !== null ? Number(saldoGuardado) : 60000;
+        }
+
+        function calcularNuevoSaldo(saldoActual, montoDeposito) {
+            return saldoActual + montoDeposito;
+        }
+
+        function validarDeposito(monto) {
+            if (!monto || isNaN(monto)) {
+                return { exito: false, mensaje: "Ingresa un monto válido." };
+            }
+            if (monto <= 0) {
+                return { exito: false, mensaje: "El monto debe ser mayor a 0." };
+            }
+            if (monto > 1000000) {
+                return { exito: false, mensaje: "El monto máximo por depósito es $1,000,000." };
+            }
+            return { exito: true, mensaje: "Depósito realizado con éxito." };
+        }
+
+        function crearMovimientoDeposito(monto) {
+            return {
+                id: Date.now(),
+                tipo: "deposito",
+                descripcion: "Depósito en cuenta",
+                monto: monto,
+                fecha: new Date().toLocaleString("es-CL")
+            };
+        }
+
+        function registrarMovimiento(movimiento) {
+            const datos = localStorage.getItem("movimientos");
+            const movimientos = datos ? JSON.parse(datos) : [];
+            movimientos.push(movimiento);
+            localStorage.setItem("movimientos", JSON.stringify(movimientos));
+        }
+
+        function formatearMoneda(valor) {
+            return "$" + Number(valor).toLocaleString("es-CL", {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            });
+        }
+
+
+        $(document).ready(function() {
+            
+            const saldoActual = obtenerSaldoActual();
+            $('#saldoActual').text(formatearMoneda(saldoActual));
+
+        function actualizarEstado() {
+                const monto = Number($('#monto').val());
+                const validacion = validarDeposito(monto);
+
+                if (validacion.exito) {
+                    $('#btnDepositar').prop('disabled', false);
+                    const nuevoSaldo = calcularNuevoSaldo(saldoActual, monto);
+                    $('#nuevoSaldoPreview').text(formatearMoneda(nuevoSaldo));
+                    $('#previewBreakdown').html(
+                        formatearMoneda(saldoActual) + 
+                        ' <span class="plus">+ ' + formatearMoneda(monto) + '</span>'
+                    );
+                    $('#balancePreview').addClass('visible');
+                } else {
+                    $('#btnDepositar').prop('disabled', true);
+                    $('#balancePreview').removeClass('visible');
+                }
+            }
+
+
+            $('#monto').on('input', actualizarEstado);
+
+
+            $('.quick-amount-btn').on('click', function() {
+                const amount = Number($(this).data('amount'));
+                const current = Number($('#monto').val()) || 0;
+                $('#monto').val(current + amount);
+                actualizarEstado();
+                $('#monto').focus();
+            });
+
+            $('#btnDepositar').on('click', function() {
+                const $btn = $(this);
+                const monto = Number($('#monto').val());
+                const resultado = validarDeposito(monto);
+
+                mostrarMensaje(resultado.mensaje, resultado.exito ? 'success' : 'error');
+
+                if (!resultado.exito) return;
+
+
+                $btn.addClass('loading').prop('disabled', true);
+                $btn.find('.btn-text').text('Procesando...');
+
+                setTimeout(function() {
+                    const nuevoSaldo = calcularNuevoSaldo(saldoActual, monto);
+                    localStorage.setItem("saldo", nuevoSaldo);
+
+                    const movimiento = crearMovimientoDeposito(monto);
+                    registrarMovimiento(movimiento);
+
+                    setTimeout(function() {
+                        window.location.href = "menu.html";
+                    }, 1000);
+                }, 1200);
+            });
+
+
+            function mostrarMensaje(texto, tipo) {
+                const $mensaje = $('#mensaje');
+                $mensaje
+                    .removeClass('alert-error alert-success')
+                    .addClass(tipo === 'error' ? 'alert-error' : 'alert-success')
+                    .text(texto)
+                    .fadeIn(300);
+
+                setTimeout(function() {
+                    $mensaje.fadeOut(300);
+                }, 4000);
+            }
+
+        });
+    </script>
+
+</body>
+
+</html>
