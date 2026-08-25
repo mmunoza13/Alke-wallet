@@ -43,7 +43,7 @@ El proyecto sigue una estrategia de ramificación organizada para un desarrollo 
 ## Credenciales de Prueba
 
 Para acceder a la aplicación, utiliza las siguientes credenciales:
-- Email: admin@alka.com"
+- Email: admin@alka.com
 - Contraseña: 1234
 
 ## Estructura de Archivos
